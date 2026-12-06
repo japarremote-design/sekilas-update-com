@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { LogIn, Loader2, ShieldCheck } from 'lucide-react';
+import { LogIn, Loader2, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import { signInNewsroom, NewsroomAuthError } from '../lib/newsroom';
 
 interface NewsroomLoginProps {
@@ -13,6 +13,7 @@ interface NewsroomLoginProps {
 export const NewsroomLogin: React.FC<NewsroomLoginProps> = ({ onSignedIn }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -66,14 +67,25 @@ export const NewsroomLogin: React.FC<NewsroomLoginProps> = ({ onSignedIn }) => {
 
           <div>
             <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Password</label>
-            <input
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:border-[#141B34] focus:ring-1 focus:ring-[#141B34] outline-none"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full border border-gray-300 rounded-lg pl-3 pr-11 py-2 text-sm focus:border-[#141B34] focus:ring-1 focus:ring-[#141B34] outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                aria-pressed={showPassword}
+                className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-gray-400 hover:text-[#141B34] transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
 
           {error && (
