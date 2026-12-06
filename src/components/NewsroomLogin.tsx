@@ -91,11 +91,6 @@ export const NewsroomLogin: React.FC<NewsroomLoginProps> = ({ onSignedIn }) => {
             {busy ? 'Memeriksa...' : 'Masuk'}
           </button>
         </form>
-
-        <p className="text-[11px] text-gray-400 mt-5 leading-relaxed">
-          Akun redaksi dibuatkan oleh Super Admin. Kalau lupa password, minta
-          Super Admin mengirim tautan atur ulang lewat Firebase Console.
-        </p>
       </div>
     </div>
   );
