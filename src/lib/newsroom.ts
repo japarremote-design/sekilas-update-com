@@ -44,12 +44,19 @@ async function resolveEmail(usernameOrEmail: string): Promise<string> {
   const input = usernameOrEmail.trim();
   if (input.includes('@')) return input;
 
-  const snap = await getDocs(
-    query(collection(db, USERS_COLLECTION), where('username', '==', input.toLowerCase()))
-  );
-  if (!snap.empty) {
-    const data = snap.docs[0].data() as NewsroomUser;
-    if (data.email) return data.email;
+  // Saat login, pengguna belum masuk — aturan Firestore menolak pencarian ini
+  // untuk yang belum login. Jadi jangan sampai error itu menggagalkan login:
+  // kalau pencarian ditolak, pakai email otomatis dari username.
+  try {
+    const snap = await getDocs(
+      query(collection(db, USERS_COLLECTION), where('username', '==', input.toLowerCase()))
+    );
+    if (!snap.empty) {
+      const data = snap.docs[0].data() as NewsroomUser;
+      if (data.email) return data.email;
+    }
+  } catch {
+    // diabaikan, lanjut ke email otomatis
   }
   return usernameToFallbackEmail(input);
 }
@@ -71,7 +78,9 @@ export async function signInNewsroom(usernameOrEmail: string, password: string):
     ) {
       // Pesan sengaja tidak memberi tahu mana yang salah, supaya tidak bisa
       // dipakai menebak username mana yang terdaftar.
-      throw new NewsroomAuthError('Username atau password salah.');
+      throw new NewsroomAuthError(
+        'Username atau password salah. Kalau akun dibuat dengan email sendiri, ketik emailnya di kolom username.'
+      );
     }
     if (code === 'auth/too-many-requests') {
       throw new NewsroomAuthError('Terlalu banyak percobaan gagal. Coba lagi beberapa menit.');
