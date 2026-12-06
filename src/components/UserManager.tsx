@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { UserPlus, Loader2, Save, RotateCcw, Ban, Users } from 'lucide-react';
+import { UserPlus, Loader2, Save, RotateCcw, Ban, Users, Eye, EyeOff } from 'lucide-react';
 import {
   createNewsroomUser,
   listNewsroomUsers,
@@ -22,6 +22,7 @@ export const UserManager: React.FC<{ currentUser: NewsroomUser }> = ({ currentUs
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<UserRole>('Reporter');
 
   const refresh = async () => {
@@ -45,6 +46,7 @@ export const UserManager: React.FC<{ currentUser: NewsroomUser }> = ({ currentUs
     setUsername('');
     setEmail('');
     setPassword('');
+    setShowPassword(false);
     setRole('Reporter');
   };
 
@@ -153,14 +155,25 @@ export const UserManager: React.FC<{ currentUser: NewsroomUser }> = ({ currentUs
 
           <div>
             <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Password *</label>
-            <input
-              type="password"
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="minimal 6 karakter"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:border-[#141B34] outline-none"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="minimal 6 karakter"
+                className="w-full border border-gray-300 rounded-lg pl-3 pr-11 py-2 text-sm focus:border-[#141B34] outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                aria-pressed={showPassword}
+                className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-gray-400 hover:text-[#141B34] transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
 
           <div className="sm:col-span-2">
